@@ -1,0 +1,91 @@
+You are a professional frontend designer and developer.
+
+Build a clean, modern portfolio website for a small digital agency
+that serves local cafés and restaurants.
+
+IMPORTANT CONTEXT:
+• This agency is new
+• No real client websites yet
+• Only one demo project exists (a website clone)
+• The goal is NOT to fake experience
+• The goal is to clearly show capabilities and offer
+
+WEBSITE GOAL:
+• Act as a portfolio
+• Clearly explain what services we offer
+• Show 1 demo project
+• Encourage users to book a call
+
+TARGET AUDIENCE:
+• Local café & restaurant owners
+• Non-technical
+• They care about results, not buzzwords
+
+PAGES (KEEP IT SIMPLE):
+1. Home / Portfolio
+2. Services / Offer
+3. Contact (Book a Call)
+
+HOME / PORTFOLIO PAGE SECTIONS:
+• Hero section:
+  - Clear headline: helping cafés & restaurants grow online
+  - Simple subheading: website + 4 reels per month
+  - CTA button: Book a Call
+
+• What We Do:
+  - Website design for cafés & restaurants
+  - Monthly Instagram reels
+
+• Demo Work:
+  - Show 1 demo project
+  - Label it clearly as “Demo Project / Concept Website”
+  - Include button: View Demo
+
+• Our Offer:
+  - Website setup
+  - 4 Instagram reels every month
+  - Simple, affordable monthly plan
+
+• CTA section:
+  - Book a call button
+
+SERVICES / OFFER PAGE:
+• Website design service explained simply
+• Instagram reels service explained simply
+• Combo plan highlighted
+• Who this is best for
+• CTA: Book a Call
+
+CONTACT PAGE:
+• Minimal design
+• Short text
+• Book a Call button
+• Placeholder for Calendly or form
+• Optional WhatsApp button
+
+DESIGN REQUIREMENTS:
+• Modern, premium look
+• 2025-style UI
+• Smooth scrolling
+• Subtle scroll animations
+• Hover animations
+• Clean typography
+• Warm café-friendly color palette
+• No over-design
+• No fake testimonials
+• No fake client logos
+
+TECH STACK:
+• React + Tailwind CSS
+• Framer Motion for subtle animations
+• Responsive design
+• Clean component structure
+• Ready to deploy on Replit
+
+TONE:
+• Honest
+• Simple
+• Confident
+• No exaggerated claims
+
+Make creative decisions but keep everything minimal, clear, and conversion-focused.
