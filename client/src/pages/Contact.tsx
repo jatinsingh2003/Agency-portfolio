@@ -98,16 +98,7 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div className="flex items-start space-x-4">
-                  <div className="p-3 bg-secondary rounded-xl text-accent">
-                    <MapPin className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-lg mb-1">Visit Us</h3>
-                    <p className="text-muted-foreground">123 Coffee Lane, Suite 400</p>
-                    <p className="text-muted-foreground">Seattle, WA 98101</p>
-                  </div>
-                </div>
+                
               </div>
             </motion.div>
 

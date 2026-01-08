@@ -17,10 +17,15 @@ export function Navigation() {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
-          <Link href="/" className="flex items-center space-x-2 group">
-            <Coffee className="h-6 w-6 text-accent group-hover:rotate-12 transition-transform duration-300" />
-            <span className="font-display text-xl font-bold tracking-tight">Espresso Media</span>
-          </Link>
+        <Link href="/" className="flex items-center space-x-2 group">
+         <img
+           src="/images/logo.png"
+           className="h-8 w-auto transition-transform duration-300 group-hover:scale-105"
+          />
+          <span className="font-display text-3xl font-bold tracking-tight">
+              Spritz
+          </span>
+       </Link>
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center space-x-8">

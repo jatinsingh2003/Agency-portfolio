@@ -115,7 +115,7 @@ export default function Services() {
                   <span className="px-3 py-1 bg-accent/10 text-accent rounded-full text-sm font-bold">Popular</span>
                 </div>
                 <div className="flex items-baseline mb-6">
-                  <span className="text-4xl font-bold font-display">$1,200</span>
+                  <span className="text-4xl font-bold font-display"></span>
                   <span className="text-muted-foreground ml-2">/ month</span>
                 </div>
                 <p className="text-muted-foreground mb-8 pb-8 border-b border-border">
