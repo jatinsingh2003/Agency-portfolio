@@ -1,0 +1,322 @@
+================================================================================
+                    WEBSITE COLOR THEME GUIDE
+================================================================================
+
+This guide explains how to change colors throughout your website. The site uses
+Tailwind CSS for styling, with CSS variables for global theme colors.
+
+================================================================================
+1. GLOBAL THEME COLORS
+================================================================================
+
+WHERE COLORS ARE DEFINED:
+-------------------------
+Global theme colors are defined in TWO places:
+
+1. CSS Variables: client/src/index.css
+   - Look for the `:root` section (around line 189)
+   - Colors are stored as HSL values in CSS variables
+
+2. Tailwind Config: tailwind.config.ts
+   - Maps CSS variables to Tailwind utility classes
+   - Located in the root directory
+
+HOW TO CHANGE PRIMARY COLOR:
+-----------------------------
+1. Open: client/src/index.css
+2. Find: --primary: 24 10% 10%;
+3. Change the HSL values (Hue Saturation Lightness)
+   Example: --primary: 200 80% 50%; (blue)
+4. Save the file - changes apply site-wide
+
+HOW TO CHANGE BACKGROUND COLOR:
+--------------------------------
+1. Open: client/src/index.css
+2. Find: --background: 30 20% 98%;
+3. Change to your desired HSL values
+   Example: --background: 0 0% 100%; (pure white)
+4. Save the file
+
+HOW TO CHANGE TEXT COLOR:
+-------------------------
+1. Open: client/src/index.css
+2. Find: --foreground: 24 10% 10%;
+3. Change the HSL values
+   Example: --foreground: 0 0% 0%; (black)
+4. Save the file
+
+HOW TO CHANGE ACCENT COLOR:
+---------------------------
+1. Open: client/src/index.css
+2. Find: --accent: 14 55% 55%;
+3. Change to your desired color
+   Example: --accent: 200 100% 50%; (bright blue)
+4. Save the file
+
+CSS VARIABLES AVAILABLE:
+------------------------
+The following CSS variables control global colors:
+- --background (main background)
+- --foreground (main text)
+- --primary (primary buttons/links)
+- --primary-foreground (text on primary)
+- --secondary (secondary elements)
+- --accent (highlight color)
+- --muted (subtle backgrounds)
+- --border (borders)
+- --destructive (error/warning colors)
+
+All variables use HSL format: H S% L%
+Example: --primary: 200 80% 50% means Hue=200, Saturation=80%, Lightness=50%
+
+================================================================================
+2. PAGE-SPECIFIC COLOR CHANGES
+================================================================================
+
+Each page can have its own background and text colors. These are controlled
+via Tailwind utility classes directly in the page component files.
+
+HOME PAGE:
+---------
+File: client/src/pages/Home.tsx
+- Background: className="bg-zinc-900" (line 13)
+- Text: className="text-white" (line 13)
+- To change: Edit the className values directly
+
+ABOUT PAGE:
+----------
+File: client/src/pages/About.tsx
+- Background: className="bg-zinc-900" (line 34)
+- Headings: className="text-zinc-100" or "text-zinc-300"
+- Text: className="text-white" or "text-zinc-300"
+- To change: Modify className values in the component
+
+SERVICES PAGE:
+-------------
+File: client/src/pages/Services.tsx
+- Background: className="bg-zinc-900" (line 31)
+- Headings: className="text-zinc-200" (line 37)
+- Text: className="text-zinc-200" (line 48)
+- To change: Edit className values directly
+
+CONTACT PAGE:
+------------
+File: client/src/pages/Contact.tsx
+- Background: className="bg-zinc-950" (line 10)
+- Headings: className="text-zinc-100" or "text-zinc-200"
+- Text: className="text-zinc-300"
+- To change: Modify className values
+
+HOW PAGE COLORS WORK:
+--------------------
+- Colors are controlled via Tailwind utility classes
+- Common classes: bg-zinc-900, bg-zinc-950, text-white, text-zinc-200
+- Component-level className values override global theme
+- Each page can have completely different colors if needed
+
+================================================================================
+3. COMPONENT-LEVEL COLORS
+================================================================================
+
+SHARED UI COMPONENTS:
+--------------------
+Location: client/src/components/ui/
+
+These components use global theme colors via Tailwind classes:
+- Buttons: Use bg-primary, text-primary-foreground
+- Cards: Use bg-card, text-card-foreground
+- Forms: Use bg-input, border-border
+
+BUTTON COLORS:
+-------------
+File: client/src/components/ui/button.tsx
+- Default button: bg-primary text-primary-foreground
+- Secondary: bg-secondary text-secondary-foreground
+- Destructive: bg-destructive text-destructive-foreground
+- To change: Edit the variant classes in buttonVariants
+
+HOW COMPONENT CHANGES AFFECT SITE:
+----------------------------------
+- Changing a component affects ALL pages using that component
+- Example: Changing button.tsx updates buttons site-wide
+- Global theme variables affect components automatically
+- Component-specific classes override global theme
+
+NAVIGATION & FOOTER:
+-------------------
+- Navigation: client/src/components/Navigation.tsx
+- Footer: client/src/components/Footer.tsx
+- These use Tailwind classes for colors
+- Changes here affect all pages
+
+================================================================================
+4. ANIMATION COLORS
+================================================================================
+
+FRAMER MOTION:
+-------------
+Framer Motion is used for page animations and transitions.
+- Colors in animations come from the component's className
+- Example: motion.h1 with className="text-zinc-200"
+- Change colors by modifying className in the motion component
+
+TEXT ANIMATION COMPONENT:
+------------------------
+File: client/src/components/TextAni.tsx
+- Uses a blockColor prop for animation overlay color
+- Example: <TextAni blockColor="#94A3B8">
+- Default color: "#7c3aed" (purple)
+- To change: Modify the blockColor prop value
+- Used on: Contact page, Services page headings
+
+ANIMATION COLOR LOCATIONS:
+-------------------------
+- Contact page: blockColor="#94A3B8" (line 13, 23, 47, etc.)
+- Services page: blockColor="#94A3B8" (line 33, 43)
+- Home page: Check Hero, Service, Demo components
+
+GSAP ANIMATIONS:
+---------------
+- GSAP is used for scroll-triggered animations
+- Colors come from CSS classes, not GSAP itself
+- Change colors by modifying className values
+
+================================================================================
+5. ICON COLORS
+================================================================================
+
+ICON LIBRARY:
+------------
+The site uses lucide-react for icons (Mail, Phone, etc.)
+
+HOW ICON COLORS WORK:
+--------------------
+Icons get their color from the className prop:
+- Example: <Mail className="h-6 w-6" />
+- Add text color: <Mail className="h-6 w-6 text-accent" />
+- Icons inherit color from parent element if no className
+
+COMMON ICON COLOR PATTERNS:
+---------------------------
+- text-accent (uses accent color)
+- text-primary (uses primary color)
+- text-zinc-300 (gray)
+- text-white (white)
+
+TO CHANGE ICON COLOR:
+--------------------
+1. Find the icon component in the page/component file
+2. Add or modify className="text-[color]"
+3. Examples:
+   - className="text-accent" (uses theme accent)
+   - className="text-blue-500" (specific Tailwind color)
+   - className="text-[#FF5733]" (custom hex color)
+
+ICON LOCATIONS:
+--------------
+- Contact page: Mail, Phone icons (lines 4, 64, 90)
+- Services page: Various icons (CheckCircle2, Video, etc.)
+- Navigation: Menu icons
+
+================================================================================
+6. QUICK REFERENCE SECTION
+================================================================================
+
+TO CHANGE FULL SITE BACKGROUND:
+-------------------------------
+→ Edit: client/src/index.css
+→ Find: --background: 30 20% 98%;
+→ Change HSL values
+
+TO CHANGE HEADING COLOR:
+-----------------------
+→ Global: Edit --foreground in client/src/index.css
+→ Single page: Edit className in page file (e.g., text-zinc-200)
+
+TO CHANGE BUTTON COLOR:
+----------------------
+→ Edit: client/src/index.css
+→ Find: --primary: 24 10% 10%;
+→ Change HSL values
+→ OR edit: client/src/components/ui/button.tsx
+
+TO CHANGE ONLY ONE PAGE:
+-----------------------
+→ Open the page file (Home.tsx, About.tsx, etc.)
+→ Find className with bg- or text-
+→ Modify directly (e.g., bg-zinc-900 → bg-blue-900)
+
+TO CHANGE ACCENT COLOR:
+----------------------
+→ Edit: client/src/index.css
+→ Find: --accent: 14 55% 55%;
+→ Change HSL values
+
+TO CHANGE TEXT ANIMATION COLOR:
+-------------------------------
+→ Find TextAni component usage
+→ Change blockColor prop (e.g., blockColor="#FF5733")
+
+TO CHANGE ICON COLOR:
+-------------------
+→ Find icon component
+→ Add/modify className="text-[color]"
+
+TO CHANGE CARD COLORS:
+---------------------
+→ Edit: client/src/index.css
+→ Find: --card: hsl(var(--card) / <alpha-value>)
+→ Or edit individual card className values
+
+================================================================================
+7. NOTES
+================================================================================
+
+LOCOMOTIVE SCROLL:
+-----------------
+- Locomotive Scroll is NOT used in this project
+- Smooth scrolling is handled by native browser behavior
+- No scroll-related color settings needed
+
+TAILWIND CSS:
+------------
+- Tailwind controls most styling throughout the site
+- Utility classes like bg-zinc-900, text-white are Tailwind
+- Changing Tailwind config affects entire site
+- Custom colors can be added to tailwind.config.ts
+
+CSS VARIABLES SYSTEM:
+--------------------
+- Global colors use CSS variables (--primary, --background, etc.)
+- Variables are defined in :root section of index.css
+- Tailwind config maps variables to utility classes
+- Changing a variable updates all components using it
+
+COLOR FORMAT:
+------------
+- CSS variables use HSL: Hue Saturation% Lightness%
+- Example: --primary: 200 80% 50%
+- Tailwind classes use names: bg-blue-500, text-red-600
+- Hex colors: #FF5733 (use in className="text-[#FF5733]")
+
+COMMON COLOR CLASSES:
+-------------------
+- bg-zinc-900 (dark gray background)
+- bg-zinc-950 (darker gray)
+- text-white (white text)
+- text-zinc-200 (light gray text)
+- text-zinc-300 (medium gray text)
+- bg-primary (theme primary color)
+- text-accent (theme accent color)
+
+WHERE TO START:
+--------------
+1. For site-wide changes: Edit client/src/index.css CSS variables
+2. For single page: Edit className in that page's .tsx file
+3. For components: Edit className in component file
+4. For buttons: Edit client/src/components/ui/button.tsx
+
+================================================================================
+END OF GUIDE
+================================================================================
+

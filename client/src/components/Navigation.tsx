@@ -1,95 +1,71 @@
-import { Link, useLocation } from "wouter";
-import { Coffee, Menu, X } from "lucide-react";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+"use client";
+
+import {
+  motion,
+  useScroll,
+  useMotionValueEvent,
+  AnimatePresence,
+} from "framer-motion";
+import { Link } from "wouter";
+import { useEffect, useState } from "react";
+import Index from "./navbar/Index";
+import { Pivot as Hamburger } from "hamburger-react";
+import Navbar from "./Navbar";
 
 export function Navigation() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [location] = useLocation();
+  const { scrollY } = useScroll();
+  const [hidden, setHidden] = useState(false);
+  const [isActive, setIsActive] = useState(false);
 
-  const links = [
-    { href: "/", label: "Home" },
-    { href: "/services", label: "Services" },
-    { href: "/contact", label: "Contact" },
-  ];
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = scrollY.getPrevious();
+
+    if (latest > previous && latest > 50) {
+      // scrolling down
+      setHidden(true);
+      setIsActive(false);
+    } else {
+      // scrolling up
+      setHidden(false);
+    }
+  });
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/40">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-        <Link href="/" className="flex items-center space-x-2 group">
-         <img
-           src="/images/logo.png"
-           className="h-8 w-auto transition-transform duration-300 group-hover:scale-105"
-          />
-          <span className="font-display text-3xl font-bold tracking-tight">
-              Spritz
-          </span>
-       </Link>
+    <motion.nav
+      variants={{
+        visible: { y: 0 },
+        hidden: { y: "-100%" },
+      }}
+      animate={hidden ? "hidden" : "visible"}
+      transition={{ duration: 0.35, ease: "easeInOut" }}
+      className="fixed top-0 z-50 w-full h-20 flex items-center justify-between px-12 backdrop-blur-md"
+      style={{ backgroundColor: '#E5E5E5' }}
+    >
+      <div className="flex w-full  pl-8 items-center justify-between">
+        {/* LOGO */}
+        <div>
+          <Link href="/" className="flex items-center gap-2 group">
+            <img
+              src="public\images\flogo.png"
+              className="h-8 w-auto transition-transform scale-[6] duration-300"
+              alt="Logo"
+            />
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center space-x-8">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`text-sm font-medium transition-colors hover:text-accent ${
-                  location === link.href ? "text-accent" : "text-foreground"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link href="/contact">
-              <button className="px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-semibold shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
-                Book a Call
-              </button>
-            </Link>
-          </div>
-
-          {/* Mobile Toggle */}
-          <div className="md:hidden">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-md hover:bg-secondary transition-colors"
-            >
-              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
-          </div>
+            {/* <span className="font-display text-3xl font-bold tracking-tight text-white">
+            Spritz
+            </span> */}
+          </Link>
         </div>
-      </div>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-border bg-background"
-          >
-            <div className="px-4 py-6 space-y-4">
-              {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className={`block text-lg font-medium ${
-                    location === link.href ? "text-accent" : "text-foreground"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <Link href="/contact" onClick={() => setIsOpen(false)}>
-                <button className="w-full mt-4 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-bold shadow-md">
-                  Book a Call
-                </button>
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+        {/* MENU */}
+        {/* <Index /> */}
+        <div className="fixed right-0 mx-8 z-10 rounded-full p-1 px-2" style={{ backgroundColor: '#fff' }}>
+          <Hamburger toggled={isActive} toggle={setIsActive} direction="left" />
+        </div>
+        <AnimatePresence mode="wait">
+          {isActive && <Navbar isActive={isActive} setIsActive={setIsActive} />}
+        </AnimatePresence>
+      </div>
+    </motion.nav>
   );
 }
